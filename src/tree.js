@@ -91,4 +91,109 @@ export class Tree{
         return root;
     }
 
+    levelOrderForEach(callback){
+        this.levelOrderForEachHelper(this.root, callback);
+    }
+    levelOrderForEachHelper(root, callback){
+        if(typeof callback !== 'function'){
+            throw new TypeError('callback is not a function');
+            
+        }
+        if (root === null){
+            return;
+        }
+        const queue = [root];
+        while(queue.length > 0){
+            const current = queue.shift();
+            callback(current.data);
+        
+            if(current.left != null){
+                queue.push(current.left);
+            }
+            if(current.right != null){
+                queue.push(current.right);
+            }
+        }
+    }
+    inOrderForEach(callback){
+        if(typeof callback !== 'function'){
+            throw new TypeError('callback is not a function');
+        }
+        this.inOrderForEachHelper(this.root, callback);
+    }
+    inOrderForEachHelper(root, callback){
+        if(root!= null){
+            this.inOrderForEachHelper(root.left, callback);
+            callback(root.data);
+            this.inOrderForEachHelper(root.right, callback);
+        }
+    }
+    preOrderForEach(callback){
+        if(typeof callback !== 'function'){
+            throw new TypeError('callback is not a function');
+        }
+        this.preOrderForEachHelper(this.root, callback);
+    }
+    preOrderForEachHelper(root, callback){
+        if(root!= null){
+            callback(root.data);
+            this.preOrderForEachHelper(root.left, callback);
+            this.preOrderForEachHelper(root.right, callback);
+        }
+    }
+    postOrderForEach(callback){
+        if(typeof callback !== 'function'){
+            throw new TypeError('callback is not a function');
+        }
+        this.postOrderForEachHelper(this.root, callback);
+    }
+    postOrderForEachHelper(root, callback){
+        if(root!= null){
+            this.postOrderForEachHelper(root.left, callback);
+            this.postOrderForEachHelper(root.right, callback);
+            callback(root.data);
+        }
+    }
+
+    depth(value){
+        let current = this.root;
+        let depth = 0;
+        while(current != null){
+            if(current.data === value){
+                return depth;
+            }
+            else if(value < current.data){
+                current = current.left;
+                depth++;
+            }
+            else {
+                current = current.right;
+                depth++;
+            }
+        }
+        return undefined;
+    }
+
+    findNode(value){
+        let current = this.root;
+        while(current != null){
+            if(current.data === value){
+                return current;
+            }
+            else if(value < current.data){
+                current = current.left;
+            }
+            else {
+                current = current.right;
+            }
+        }
+        return false;
+    }
+    height(value){
+        if(!this.findNode(value)){
+            return undefined;
+        }
+        else console.log(this.findNode(value));
+    }
+
 }
