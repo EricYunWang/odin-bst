@@ -189,11 +189,45 @@ export class Tree{
         }
         return false;
     }
+    findHeight(node){
+        if(!node){
+            return -1;
+        }
+        const left = this.findHeight(node.left);
+        const right = this.findHeight(node.right);
+        return Math.max(left, right) + 1;
+    }
     height(value){
         if(!this.findNode(value)){
             return undefined;
         }
-        else console.log(this.findNode(value));
+        let targetNode = this.findNode(value);
+        return this.findHeight(targetNode);
     }
+    
+    IsBalanced(){
+        return this.checkHeight(this.root) !== -1;
+    }
+    checkHeight(node){
+        if(node === null){
+            return 0;
+        }
+        const left = this.checkHeight(node.left);
+        if(left === -1) return -1;
+        const right = this.checkHeight(node.right);
+        if(right === -1) return -1;
+        if (Math.abs(left - right) > 1){
+            return -1;
+        }
+        return Math.max(left, right) +1;
+    }
+    rebalance(){
+        let newArray = [];
+        this.inOrderForEach((value) => {
+            newArray.push(value);
+            this.root = buildTree(newArray);
+        });
+    }
+
 
 }
